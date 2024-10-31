@@ -3,8 +3,9 @@
 > [!NOTE]
 > This is intended as a general scratch pad and dumping ground, from which useful documentation can be cherry picked and moved to source code repository. It is publicly readable at the moment.
 
-### See also:
+# Navigation pointers
 - [Mykomap-Monolith documentation site](https://digitalcommons.github.io/mykomap-monolith/)
+- [CWM Project board](https://github.com/orgs/DigitalCommons/projects/12/views/2?filterQuery=cwm&sliceBy%5BcolumnId%5D=)
 
 Google Drive documentation:
 - [Back end design](https://docs.google.com/document/d/1Y2MZ-Q92bhFCit-SoivpriOsxQZIbJop4ewiCqkYRNU/edit)
