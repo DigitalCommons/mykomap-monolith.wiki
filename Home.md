@@ -1,11 +1,15 @@
-Welcome to the mykomap-monolith wiki!
+# Welcome to the mykomap-monolith wiki!
 
-This is intended as a general scratch pad and dumping ground, from which useful documentation can be cherry picked and moved to source code repository.
+> [!NOTE]
+> This is intended as a general scratch pad and dumping ground, from which useful documentation can be cherry picked and moved to source code repository. It is publicly readable at the moment.
 
-See also:
+### See also:
 - [Mykomap-Monolith documentation site](https://digitalcommons.github.io/mykomap-monolith/)
+
+Google Drive documentation:
 - [Back end design](https://docs.google.com/document/d/1Y2MZ-Q92bhFCit-SoivpriOsxQZIbJop4ewiCqkYRNU/edit)
 - [Task breakdown](https://docs.google.com/spreadsheets/d/13bKLlOHQLtGABmT-oKxmA0PZvoF66P179So2jTjy4vo/edit?pli=1&gid=0#gid=0)
+- [High-level planning](https://docs.google.com/spreadsheets/d/13bKLlOHQLtGABmT-oKxmA0PZvoF66P179So2jTjy4vo/edit?pli=1&gid=0#gid=0)
 - [Team calendar](https://docs.google.com/spreadsheets/d/16t1MOV6yL1gKkYypbNdIySiWh4zn5Hi2Exc3AtzifiY/edit?pli=1&gid=0#gid=0)
 - [Back end design](https://docs.google.com/document/d/1Y2MZ-Q92bhFCit-SoivpriOsxQZIbJop4ewiCqkYRNU/edit?tab=t.0#heading=h.w7dl3f8h1r5i)
 - [API planning](https://docs.google.com/document/d/1aguAEMKfr8gqZRVkhJnb46VRJKd5wPMLLOQ1UmAKgFo/edit?pli=1&tab=t.0)
