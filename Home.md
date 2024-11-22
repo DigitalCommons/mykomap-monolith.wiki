@@ -15,4 +15,5 @@ Google Drive documentation:
 - [Back end design](https://docs.google.com/document/d/1Y2MZ-Q92bhFCit-SoivpriOsxQZIbJop4ewiCqkYRNU/edit?tab=t.0#heading=h.w7dl3f8h1r5i)
 - [API planning](https://docs.google.com/document/d/1aguAEMKfr8gqZRVkhJnb46VRJKd5wPMLLOQ1UmAKgFo/edit?pli=1&tab=t.0)
 - [Vocabulary instructions](https://docs.google.com/spreadsheets/d/1sNDafPzuYWyGC4-YQrUATNe1Ug5afD5E/edit?gid=218295735#gid=218295735)
+- [Table of data sources](https://docs.google.com/spreadsheets/d/1bIVGZ1O56NVURZ9Zw7yDdz2sALTKEWgVxhYwY3hwwfM/edit?pli=1&gid=0#gid=0)
 
