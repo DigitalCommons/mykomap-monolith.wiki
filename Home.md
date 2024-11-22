@@ -16,4 +16,4 @@ Google Drive documentation:
 - [API planning](https://docs.google.com/document/d/1aguAEMKfr8gqZRVkhJnb46VRJKd5wPMLLOQ1UmAKgFo/edit?pli=1&tab=t.0)
 - [Vocabulary instructions](https://docs.google.com/spreadsheets/d/1sNDafPzuYWyGC4-YQrUATNe1Ug5afD5E/edit?gid=218295735#gid=218295735)
 - [Table of data sources](https://docs.google.com/spreadsheets/d/1bIVGZ1O56NVURZ9Zw7yDdz2sALTKEWgVxhYwY3hwwfM/edit?pli=1&gid=0#gid=0)
-
+- [Notes on CSV fields to be used to identify co-ops](https://docs.google.com/spreadsheets/d/1FRGEJ1Jwrlb5a3nxr_D247HVG7O1ysOcBVJlrE0lXwk/edit?gid=0#gid=0)
