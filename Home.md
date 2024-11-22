@@ -3,6 +3,10 @@
 > [!NOTE]
 > This is intended as a general scratch pad and dumping ground, from which useful documentation can be cherry picked and moved to source code repository. It is publicly readable at the moment.
 
+- DotCoop Production site: https://worldmap.coop/ (links to https://maps.coop/cwm/?datasetId=delhi)
+- DotCoop Development site: https://worldmapdev.wpenginepowered.com/ (links to https://dev.maps.coop/cwm/?datasetId=delhi)
+
+
 # Navigation pointers
 - [Mykomap-Monolith documentation site](https://digitalcommons.github.io/mykomap-monolith/)
 - [CWM Project board](https://github.com/orgs/DigitalCommons/projects/12/views/2?filterQuery=cwm&sliceBy%5BcolumnId%5D=)
