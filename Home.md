@@ -6,6 +6,7 @@
 - DotCoop Production site: https://worldmap.coop/ (links to https://maps.coop/cwm/?datasetId=delhi)
 - DotCoop Development site: https://worldmapdev.wpenginepowered.com/ (links to https://dev.maps.coop/cwm/?datasetId=delhi)
 
+- [Uptime Kuma status page](https://kuma.digitalcommons.coop/status/cwm)
 
 # Navigation pointers
 - [Mykomap-Monolith documentation site](https://digitalcommons.github.io/mykomap-monolith/)
