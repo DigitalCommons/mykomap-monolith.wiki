@@ -29,6 +29,38 @@ Alternatively someone with access can add your SSH public key, if you have one, 
 
 However, when the server is in real trouble, perhaps because it can't cope with the load, typically logging on the console is fraught with problems.  In which case using the Hetzner console is better.
 
+### What's the CPU / Memory load?
+
+On the console this can be done by running the command `top`, which will show an updating table of processes like this:
+
+```
+Tasks: 145 total,   1 running, 144 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  2.9 us,  5.9 sy,  0.0 ni, 91.2 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   7747.9 total,   5298.0 free,    954.0 used,   1496.0 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   6476.3 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND                                                                                                                                                             
+   4431 root      20   0   16916  10220   8372 S  11.8   0.1   0:00.04 sshd                                                                                                                                                                
+    395 root      19  -1  340468 115548 114352 S   5.9   1.5   0:11.21 systemd-journal                                                                                                                                                     
+      1 root      20   0  100908  11816   8416 S   0.0   0.1   0:03.54 systemd                                                                                                                                                             
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd                                                                                                                                                            
+      3 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 rcu_gp                                                                                                                                                              
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 rcu_par_gp                                                                                                                                                          
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 slub_flushwq                                                                                                                                                        
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 netns                                                                                                                                                               
+      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/0:0H-events_highpri                                                                                                                                         
+     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 mm_percpu_wq                                                                                                                                                        
+     11 root      20   0       0      0      0 S   0.0   0.0   0:00.00 rcu_tasks_rude_                                                                                                                                                     
+     12 root      20   0       0      0      0 S   0.0   0.0   0:00.00 rcu_tasks_trace                                                                                                                                                     
+     13 root      20   0       0      0      0 S   0.0   0.0   0:00.11 ksoftirqd/0                                                                                                                                                         
+     14 root      20   0       0      0      0 I   0.0   0.0   0:00.37 rcu_sched                                                                                                                                                           
+     15 root      rt   0       0      0      0 S   0.0   0.0   0:00.02 migration/0       
+```
+
+The processes are sorted by load. You can switch it to sort by memory use by pressing the `m` key. The `?` key will show brief overview of the keys you can press. 
+
+To exit, use `q`.
+
 
 ### Disk full?
 
@@ -117,4 +149,99 @@ There's also a `halt` command, but the server will stay off if you use that.
 
 ## Monitoring and restarting the mykomap server
 
-... to be written.
+### As the application user...
+
+Usually devs do this when logged in as the user running the application - in this case, on dev-2 and prod-2, this will be `broccoli`.
+
+
+This shows (a simple case of) how the server is rebuilt. For more and more accurate details, see the mykomap-monolith deployment documentation.
+```
+root@dev-2:~# su - broccoli               # switch from root to the broccoli user
+
+broccoli@dev-2:~$ cd ~/deploy/data/       # switch to the data directory
+
+broccoli@dev-2:~/deploy/data$ git pull    # pull the latest data (simple case, assumes no branch switching needed)
+Already up to date.
+
+broccoli@dev-2:~/deploy/data$ cd ~/gitworking/mykomap-monolith/            # switch to the app directory
+
+broccoli@dev-2:~/gitworking/mykomap-monolith$ git pull
+Already up to date.
+
+broccoli@dev-2:~/gitworking/mykomap-monolith$ . ~/gitworking/deploy.env   # load the environment variables needed to rebuild the app and restart the service
+
+broccoli@dev-2:~/gitworking/mykomap-monolith$ systemctl status --user mykomap-backend.service  # Check the app service status
+● mykomap-backend.service - Mykomap back-end process manager for broccoli
+     Loaded: loaded (/home/broccoli/.config/systemd/user/mykomap-backend.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2024-11-24 17:48:10 UTC; 6min ago
+       Docs: https://github.com/DigitalCommons/mykomap-monolith/
+   Main PID: 4056 (npm run start:a)
+      Tasks: 35 (limit: 9242)
+     Memory: 151.5M
+        CPU: 12.869s
+     CGroup: /user.slice/user-7002.slice/user@7002.service/app.slice/mykomap-backend.service
+             ├─4056 "npm run start:attached" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ""
+             ├─4203 sh -c "npm run start"
+             ├─4204 "npm run start" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ""
+             ├─4242 sh -c "node ./start.js"
+             └─4243 node ./start.js
+
+Nov 24 17:54:34 dev-2.digitalcommons.coop bash[4243]: {"level":30,"time":1732470874892,"pid":4243,"hostname":"dev-2.digitalcommons.coop","reqId":"req-1d","req":{"method":"GET","url":"/dataset/delhi/search?filter%5B0%5D=data_sources%3A>
+Nov 24 17:54:34 dev-2.digitalcommons.coop bash[4243]: {"level":30,"time":1732470874910,"pid":4243,"hostname":"dev-2.digitalcommons.coop","reqId":"req-1d","res":{"statusCode":200},"responseTime":17.900402000173926,"msg":"request comple>
+Nov 24 17:54:40 dev-2.digitalcommons.coop bash[4243]: {"level":30,"time":1732470880871,"pid":4243,"hostname":"dev-2.digitalcommons.coop","reqId":"req-1e","req":{"method":"GET","url":"/dataset/delhi/search?filter%5B0%5D=data_sources%3A>
+Nov 24 17:54:40 dev-2.digitalcommons.coop bash[4243]: {"level":30,"time":1732470880902,"pid":4243,"hostname":"dev-2.digitalcommons.coop","reqId":"req-1e","res":{"statusCode":200},"responseTime":30.778594000265002,"msg":"request comple>
+Nov 24 17:54:41 dev-2.digitalcommons.coop bash[4243]: {"level":30,"time":1732470881048,"pid":4243,"hostname":"dev-2.digitalcommons.coop","reqId":"req-1f","req":{"method":"GET","url":"/dataset/delhi/search?filter%5B0%5D=data_sources%3A>
+Nov 24 17:54:41 dev-2.digitalcommons.coop bash[4243]: {"level":30,"time":1732470881067,"pid":4243,"hostname":"dev-2.digitalcommons.coop","reqId":"req-1f","res":{"statusCode":200},"responseTime":19.006068999879062,"msg":"request comple>
+Nov 24 17:54:41 dev-2.digitalcommons.coop bash[4243]: {"level":30,"time":1732470881068,"pid":4243,"hostname":"dev-2.digitalcommons.coop","reqId":"req-1g","req":{"method":"GET","url":"/dataset/delhi/search?filter%5B0%5D=data_sources%3A>
+Nov 24 17:54:41 dev-2.digitalcommons.coop bash[4243]: {"level":30,"time":1732470881107,"pid":4243,"hostname":"dev-2.digitalcommons.coop","reqId":"req-1g","res":{"statusCode":200},"responseTime":38.5415049996227,"msg":"request complete>
+Nov 24 17:54:41 dev-2.digitalcommons.coop bash[4243]: {"level":30,"time":1732470881209,"pid":4243,"hostname":"dev-2.digitalcommons.coop","reqId":"req-1h","req":{"method":"GET","url":"/dataset/delhi/search?filter%5B0%5D=data_sources%3A>
+Nov 24 17:54:41 dev-2.digitalcommons.coop bash[4243]: {"level":30,"time":1732470881238,"pid":4243,"hostname":"dev-2.digitalcommons.coop","reqId":"req-1h","res":{"statusCode":200},"responseTime":28.585051000118256,"msg":"request comple>
+
+broccoli@dev-2:~/gitworking/mykomap-monolith$ ./deploy.sh # start the rebuild. should restart the server automatically
+
+[... detailed output elided]
+
+```
+
+### As the root user...
+
+But this can also be done as the root user, perhaps with more ease, because of one less step. In this example, the server status is checked, then it is restarted, then started (which should do nothing if it already started) then the status is checked again. You can see the process number and memory usage change.
+
+```
+root@dev-2:~# systemctl --machine broccoli@.host --user  status mykomap-backend
+● mykomap-backend.service - Mykomap back-end process manager for broccoli
+     Loaded: loaded (/home/broccoli/.config/systemd/user/mykomap-backend.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2024-11-24 17:14:53 UTC; 33min ago
+       Docs: https://github.com/DigitalCommons/mykomap-monolith/
+   Main PID: 3498
+      Tasks: 35 (limit: 9242)
+     Memory: 168.9M
+        CPU: 8.240s
+     CGroup: /user.slice/user-7002.slice/user@7002.service/app.slice/mykomap-backend.service
+             ├─3498 "npm run start:attached" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ""
+             ├─3643 sh -c "npm run start"
+             ├─3644 "npm run start" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ""
+             ├─3682 sh -c "node ./start.js"
+             └─3683 node ./start.js
+
+root@dev-2:~# systemctl --machine broccoli@.host --user  restart mykomap-backend
+
+root@dev-2:~# systemctl --machine broccoli@.host --user  start mykomap-backend
+
+root@dev-2:~# systemctl --machine broccoli@.host --user  status mykomap-backend
+● mykomap-backend.service - Mykomap back-end process manager for broccoli
+     Loaded: loaded (/home/broccoli/.config/systemd/user/mykomap-backend.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2024-11-24 17:48:10 UTC; 8s ago
+       Docs: https://github.com/DigitalCommons/mykomap-monolith/
+   Main PID: 4056
+      Tasks: 35 (limit: 9242)
+     Memory: 196.5M
+        CPU: 2.977s
+     CGroup: /user.slice/user-7002.slice/user@7002.service/app.slice/mykomap-backend.service
+             ├─4056 "npm run start:attached" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ""
+             ├─4203 sh -c "npm run start"
+             ├─4204 "npm run start" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ""
+             ├─4242 sh -c "node ./start.js"
+             └─4243 node ./start.js
+```
+
