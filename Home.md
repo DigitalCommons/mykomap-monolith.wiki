@@ -7,6 +7,7 @@
 - DotCoop Development site: https://worldmapdev.wpenginepowered.com/ (links to https://dev.maps.coop/cwm/?datasetId=delhi)
 
 - [Uptime Kuma status page](https://kuma.digitalcommons.coop/status/cwm)
+- [GoAccess server log report for prod-2](https://prod-2.digitalcommons.coop/ga-report.html)
 
 # Navigation pointers
 - [Mykomap-Monolith documentation site](https://digitalcommons.github.io/mykomap-monolith/)
