@@ -152,7 +152,7 @@ There's also a `halt` command, but the server will stay off if you use that.
 Usually devs do this when logged in as the user running the application - in this case, on dev-2 and prod-2, this will be `broccoli`.
 
 
-This shows (a simple case of) how the server is rebuilt. For more and more accurate details, see the mykomap-monolith deployment documentation.
+This shows (a simple case of) how the server is rebuilt. For more and more accurate details, see the [mykomap-monolith deployment documentation](https://digitalcommons.github.io/mykomap-monolith/deployment/).
 ```
 root@dev-2:~# su - broccoli               # switch from root to the broccoli user
 
