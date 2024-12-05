@@ -2,11 +2,11 @@ A page for administration notes.
 
 # In case of server problems
 
-## Hetzner Cloud.
+## Hetzner Cloud
 
-First port of call is probably Hetzner. The login should be in our password store service. Then you need to navigate to Hezner's Cloud services (Their Robot site is for bare metal.)
+First port of call is probably Hetzner. The login should be in our password store service. Then you need to navigate to Hetzner's Cloud services (Their Robot site is for bare metal.)
 
-Check the graphs to see if the server is under heavy load CPU/IO/Network, has a full disk, has stopped, or is otherwise having problems. There is a dropdown which can switch the view from "Live" to an overview of the last hour, day, month, etc.
+Check the graphs to see if the server is under heavy load CPU/IO/Network, has a full disk [Rohit: I thought you can't see this on the Hetzner console, which is what you write below], has stopped, or is otherwise having problems. There is a dropdown which can switch the view from "Live" to an overview of the last hour, day, month, etc.
 
 - List of DCC servers: https://console.hetzner.cloud/projects/1450952/servers
   - Prod-2 graphs: https://console.hetzner.cloud/projects/1450952/servers/39640291/graphs
@@ -14,11 +14,9 @@ Check the graphs to see if the server is under heavy load CPU/IO/Network, has a 
 
 If it's a load issue, there's a "Rescale" tab with which we can upgrade the server to more CPU, Memory and disk space. This should be quick, but it will require a reboot.
 
-If it's something which has run amok on the server, it *may* be resolved need a reboot. Use the reset button on the "Power" tab.
+If it's something which has run amok on the server, it *may* be resolved by a reboot. Use the reset button on the "Power" tab. However, not if the disks are full, and this can't be determined from the Hetzner console directly.
 
-However, not if the disks are full, and this can't be determined from the Hetzner console directly.
-
-Some clues might be available from the server console, which you can open using the link in the "Actions" dropdown for the server on the graph page above. This is like taking a peep at the physical monitor of the server, if it had one.   If things are looking normal you'll just see a log-in prompt. But you might find some system log messages there which give you a clue.
+Some clues might be available from the server console, which you can open using the link in the "Actions" dropdown for the server on the graph page above. This is like taking a peep at the physical monitor of the server, if it had one. If things are looking normal you'll just see a log-in prompt. But you might find some system log messages there which give you a clue.
 
 
 ## Root console things
@@ -27,7 +25,7 @@ At the time of writing, there is no password access to the root (or in fact any)
 
 Alternatively someone with access can add your SSH public key, if you have one, to `/root/.ssh/authorized_keys`, and then you should be able to ssh in via `root@prod-2.digitalcommons.coop` (insert correct hostname as appropriate)
 
-However, when the server is in real trouble, perhaps because it can't cope with the load, typically logging on the console is fraught with problems.  In which case using the Hetzner console is better.
+However, when the server is in real trouble, perhaps because it can't cope with the load, typically logging into the console is fraught with problems. In which case using the Hetzner console is better.
 
 ### What's the CPU / Memory load?
 
@@ -131,8 +129,8 @@ root@dev-2:~# du -cax / | sort -rn | tee filesizes.txt | head
 32256420        /var/lib/mysql/property_boundaries
 18362384        /var/lib/mysql/property_boundaries/land_ownership_polygons.ibd
 11341836        /var/lib/mysql/property_boundaries/pending_inspire_polygons.ibd
-7584452 /var/lib/backups
-7584448 /var/lib/backups/property_boundaries.borg
+7584452         /var/lib/backups
+7584448         /var/lib/backups/property_boundaries.borg
 ```
 
 This also writes the list to `filesizes.txt` which you can inspect with `less filesizes.txt` (press the 'h' key after running it for help, or run `man less` for the manual page)
