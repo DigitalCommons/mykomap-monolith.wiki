@@ -6,7 +6,7 @@ A page for administration notes.
 
 First port of call is probably Hetzner. The login should be in our password store service. Then you need to navigate to Hetzner's Cloud services (Their Robot site is for bare metal.)
 
-Check the graphs to see if the server is under heavy load CPU/IO/Network, has a full disk [Rohit: I thought you can't see this on the Hetzner console, which is what you write below], has stopped, or is otherwise having problems. There is a dropdown which can switch the view from "Live" to an overview of the last hour, day, month, etc.
+Check the graphs to see if the server is under heavy load CPU/IO/Network, has stopped, or is otherwise having problems. There is a dropdown which can switch the view from "Live" to an overview of the last hour, day, month, etc.
 
 - List of DCC servers: https://console.hetzner.cloud/projects/1450952/servers
   - Prod-2 graphs: https://console.hetzner.cloud/projects/1450952/servers/39640291/graphs
