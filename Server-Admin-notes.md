@@ -1,5 +1,7 @@
 A page for administration notes.
 
+*(Copied to sourcecode docs [here][1] 21/1/2025)*
+
 # In case of server problems
 
 ## Hetzner Cloud
@@ -243,3 +245,4 @@ root@dev-2:~# systemctl --machine broccoli@.host --user  status mykomap-backend
              └─4243 node ./start.js
 ```
 
+[1]: https://github.com/DigitalCommons/mykomap-monolith/blob/main/docs/server-admin-notes.md
